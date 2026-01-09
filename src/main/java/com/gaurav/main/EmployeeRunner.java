@@ -8,6 +8,10 @@ import java.util.Properties;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.boot.Metadata;
+import org.hibernate.boot.MetadataSources;
+import org.hibernate.boot.registry.StandardServiceRegistry;
+import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
 import org.hibernate.cfg.Configuration;
 
 import com.gaurav.entity.Employee;
@@ -18,11 +22,20 @@ public class EmployeeRunner {
 		
 		
 		
-		Employee emp = new Employee(1,"Shyam","Male",95000);
+		Employee emp = new Employee("Dev","Male",95000);
 		
-		Configuration cfg = new Configuration().configure("hibernate.cfg.xml");
-		SessionFactory sessionfactory=cfg.buildSessionFactory();
-		Session session=sessionfactory.openSession();
+//		Configuration cfg = new Configuration().configure("hibernate.cfg.xml");
+//		SessionFactory sessionfactory=cfg.buildSessionFactory();
+
+		
+//		StandardServiceRegistry ssr  = new  StandardServiceRegistryBuilder().configure().build();
+//		Metadata metadata = new MetadataSources(ssr).getMetadataBuilder().build();
+//		SessionFactory sessionFactory = metadata.buildSessionFactory();
+		
+	
+		SessionFactory sessionFactory = new MetadataSources(new  StandardServiceRegistryBuilder().configure("hibernate.cfg.xml").build()).getMetadataBuilder().build().buildSessionFactory();
+		
+		Session session=sessionFactory.openSession();
 		Transaction tx=session.beginTransaction();
 		session.persist(emp);
 		tx.commit();
