@@ -22,7 +22,7 @@ public class EmployeeRunner {
 		
 		
 		
-		Employee emp = new Employee("Dev","Male",95000);
+		Employee emp = new Employee("Mani","Male",95000);
 		
 //		Configuration cfg = new Configuration().configure("hibernate.cfg.xml");
 //		SessionFactory sessionfactory=cfg.buildSessionFactory();
@@ -37,8 +37,18 @@ public class EmployeeRunner {
 		
 		Session session=sessionFactory.openSession();
 		Transaction tx=session.beginTransaction();
+		
 		session.persist(emp);
 		tx.commit();
+		
+//		Employee employee =  session.find(Employee.class, 15);
+//		System.out.println(employee);
+		
+//		Employee employee = new Employee();
+//		  session.load(employee, 3);
+//		System.out.println(employee);
+//		
+		
 		
 		
 
