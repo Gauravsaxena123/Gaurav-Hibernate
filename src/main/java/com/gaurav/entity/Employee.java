@@ -6,7 +6,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
-@Entity(name="empp")
+@Entity(name="empp1")
 public class Employee {
 @Id
 @GeneratedValue(strategy=GenerationType.IDENTITY)

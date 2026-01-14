@@ -14,6 +14,7 @@ import org.hibernate.boot.registry.StandardServiceRegistry;
 import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
 import org.hibernate.cfg.Configuration;
 
+import com.gaurav.config.EmpConfiguration;
 import com.gaurav.entity.Employee;
 
 public class EmployeeRunner {
@@ -24,17 +25,8 @@ public class EmployeeRunner {
 		
 		Employee emp = new Employee("Mani","Male",95000);
 		
-//		Configuration cfg = new Configuration().configure("hibernate.cfg.xml");
-//		SessionFactory sessionfactory=cfg.buildSessionFactory();
-
 		
-//		StandardServiceRegistry ssr  = new  StandardServiceRegistryBuilder().configure().build();
-//		Metadata metadata = new MetadataSources(ssr).getMetadataBuilder().build();
-//		SessionFactory sessionFactory = metadata.buildSessionFactory();
-		
-	
-		SessionFactory sessionFactory = new MetadataSources(new  StandardServiceRegistryBuilder().configure("hibernate.cfg.xml").build()).getMetadataBuilder().build().buildSessionFactory();
-		
+		SessionFactory sessionFactory = EmpConfiguration.getSessionFactory();
 		Session session=sessionFactory.openSession();
 		Transaction tx=session.beginTransaction();
 		
