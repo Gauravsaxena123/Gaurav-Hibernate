@@ -20,11 +20,11 @@ public class EmpConfiguration {
 		properties.put(Environment.JAKARTA_JDBC_PASSWORD, "root");
 		properties.put(Environment.HBM2DDL_AUTO, "create");
 		properties.put(Environment.SHOW_SQL, "true");
-		properties.put(Environment.FORMAT_SQL, "true");
+//		properties.put(Environment.FORMAT_SQL, "true");
 		
 		
 		
-		return new MetadataSources(new StandardServiceRegistryBuilder().applySettings(properties).build()).addAnnotatedClass(com.gaurav.entity.Employee.class).getMetadataBuilder().build().buildSessionFactory();
+		return new MetadataSources(new StandardServiceRegistryBuilder().applySettings(properties).build()).addAnnotatedClasses(com.gaurav.entity.Employee.class,com.gaurav.entity.Adress.class).getMetadataBuilder().build().buildSessionFactory();
 		
 		
 		

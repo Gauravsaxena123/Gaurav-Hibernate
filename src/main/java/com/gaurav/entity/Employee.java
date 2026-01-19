@@ -5,17 +5,19 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToOne;
 
 @Entity(name="empp1")
 public class Employee {
 @Id
 @GeneratedValue(strategy=GenerationType.IDENTITY)
 private int id;
-@Column(name="e_Name")
 private String name;
 private String gender;
 private int salary;
 
+@OneToOne
+private Adress adress;
 
 public Employee() {
 	super();
@@ -28,6 +30,16 @@ public Employee(String name, String gender, int salary) {
 	this.name = name;
 	this.gender = gender;
 	this.salary = salary;
+}
+
+
+public Adress getAdress() {
+	return adress;
+}
+
+
+public void setAdress(Adress adress) {
+	this.adress = adress;
 }
 
 
@@ -73,8 +85,11 @@ public void setSalary(int salary) {
 
 @Override
 public String toString() {
-	return "Employee [id=" + id + ", name=" + name + ", gender=" + gender + ", salary=" + salary + "]";
+	return "Employee [id=" + id + ", name=" + name + ", gender=" + gender + ", salary=" + salary + ", adress=" + adress
+			+ "]";
 }
+
+
 
 
 }
